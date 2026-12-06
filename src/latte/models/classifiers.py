@@ -100,9 +100,9 @@ def build_classifier(name: str, num_classes: int, pretrained: bool = True) -> nn
     if name == 'lenet5':
         return LeNet5(num_classes=num_classes)
     if name == 'custom1':
-        return CustomFashion(num_classes=num_classes, width=48)
+        return CustomFashion(num_classes=num_classes, width=76)
     if name == 'custom2':
-        return CustomFashion(num_classes=num_classes, width=72)
+        return CustomFashion(num_classes=num_classes, width=109)
     if name == 'allcnna':
         return AllCNN(num_classes=num_classes, variant='A')
     if name == 'allcnnb':
