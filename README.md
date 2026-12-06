@@ -24,6 +24,35 @@ imagenet/
 
 Download from https://image-net.org/ after registering and arrange `val/` into class folders with the official devkit.
 
+## Pretrained target models (MNIST, FashionMNIST, SVHN)
+
+The trained weights of the six target models in Table I of the paper are in [`pretrained/`](pretrained/).
+To use them, copy them to the paths that the configs expect, then skip the `train_classifier.py` steps under Run:
+
+```bash
+mkdir -p results/mnist_multi results/fashionmnist_multi results/svhn_multi \
+         results/mnist_lenet4_single results/mnist_lenet5_single
+cp pretrained/mnist_lenet4.pt         results/mnist_multi/classifier_a.pt
+cp pretrained/mnist_lenet5.pt         results/mnist_multi/classifier_b.pt
+cp pretrained/fashionmnist_custom1.pt results/fashionmnist_multi/classifier_a.pt
+cp pretrained/fashionmnist_custom2.pt results/fashionmnist_multi/classifier_b.pt
+cp pretrained/svhn_allcnna.pt         results/svhn_multi/classifier_a.pt
+cp pretrained/svhn_allcnnb.pt         results/svhn_multi/classifier_b.pt
+cp pretrained/mnist_lenet4.pt         results/mnist_lenet4_single/classifier_a.pt
+cp pretrained/mnist_lenet5.pt         results/mnist_lenet5_single/classifier_a.pt
+```
+
+To train them from scratch instead (Adam, learning rate 1e-3, batch size 128):
+
+```bash
+python train_classifier.py --config configs/mnist_multi.yaml --target a          # LeNet-4
+python train_classifier.py --config configs/mnist_multi.yaml --target b          # LeNet-5
+python train_classifier.py --config configs/fashionmnist_multi.yaml --target a   # Custom-1.6M
+python train_classifier.py --config configs/fashionmnist_multi.yaml --target b   # Custom-3.3M
+python train_classifier.py --config configs/svhn_multi.yaml --target a           # ALL-CNN-A
+python train_classifier.py --config configs/svhn_multi.yaml --target b           # ALL-CNN-B
+```
+
 ## Run
 
 Each experiment: train the VQ-VAE once, train the classifier(s), run LATTE, evaluate.
