@@ -114,11 +114,11 @@ def build_vqvae(dataset: str) -> VQVAE:
     name = dataset.lower()
     if name in {'mnist', 'fashionmnist'}:
         return VQVAE(in_channels=1, hidden=64, num_downsamples=2, num_res_blocks=2, res_hidden=32,
-                     codebook_size=256)
+                     codebook_size=512)
     if name in {'svhn', 'cifar10'}:
         return VQVAE(in_channels=3, hidden=128, num_downsamples=2, num_res_blocks=2, res_hidden=32,
                      codebook_size=512)
     if name == 'imagenet':
         return VQVAE(in_channels=3, hidden=256, num_downsamples=3, num_res_blocks=3, res_hidden=64,
-                     codebook_size=1024)
+                     codebook_size=512)
     raise ValueError(f'Unsupported dataset for VQ-VAE: {dataset}')

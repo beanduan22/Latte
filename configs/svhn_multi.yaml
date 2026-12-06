@@ -29,7 +29,7 @@ latte:
   oracle: multi
   num_seeds: 100
   pairs_per_seed: 100
-  exploration_degree: 5
-  num_steps: 20
+  exploration_degree: 3
+  num_steps: 10
   anchor_pool_limit: 10000
   store_samples: false

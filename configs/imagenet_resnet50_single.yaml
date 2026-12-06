@@ -27,7 +27,7 @@ latte:
   num_seeds: 100
   per_class_cap: null
   pairs_per_seed: 10000
-  exploration_degree: 5
-  num_steps: 20
+  exploration_degree: 3
+  num_steps: 10
   anchor_pool_limit: 20000
   store_samples: false
